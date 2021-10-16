@@ -51,9 +51,9 @@ private _mission = [_options] call KPLIB_fnc_missions_create;
 
 We will review the elements of the options in more depth in another section. For now, we will focus on a couple of overarching characteristics.
 
-Missions may be either `USER` or _system_. All non-`USER` missions are, by default, considered, _system_. This is expressed by raising the `KPLIB_preset_missions_status_user` status flag upon mission creation.
+Missions may be either `USER` or _system_. All non-`USER` missions are considered _system_ by default. This is expressed by raising the `KPLIB_preset_missions_status_user` status flag upon mission creation.
 
-Missions may also be either `SINGLETON` or _cloneable_. This is expressed by setting the `KPLIB_missions_maxChildren` counter to something _greater than zero_ (i.e. `MISSIONS_MAXCHILDREN(_mission) > 0`). Internally, the module framework also keeps track of a `KPLIB_missions_semaphore`, which is to say, available number of children slots that may be cloned when mission start is requested (i.e. `MISSIONS_SEMAPHORE(_mission) > 0`). When the semaphore reaches zero or less, then no new missions may be started. By contrast, singleton missions are themselves started; there are no clones made of a singleton mission.
+Missions may also be either `SINGLETON` or _cloneable_. This is expressed by setting the `KPLIB_missions_maxChildren` counter to something _greater than zero_ (i.e. `_mission getVariable ['KPLIB_missions_maxChildren', 0] > 0`). Internally, the module framework also keeps track of a `KPLIB_missions_semaphore`, which is to say, _available number of children slots that may be cloned_ when mission start is requested (i.e. `MISSIONS_SEMAPHORE(_mission) > 0`). When the semaphore reaches zero or less, then no new missions may be started. By contrast, singleton missions are themselves started; there are no clones made of a singleton mission. Note, there is no macro for _maximum number of children_; instead we find it more convenient to simple gauge whether the mission is _singleton_, i.e `MISSIONS_SINGLETON(_mission) [BOOL]`.
 
 Most missions, we think, whether _user_ or _system_, will be _singleton_ in nature. From time to time system missions may be _cloneable_, for instance, the _patrol_ mission pattern. These are cloneable in nature. Multiple patrols may exist; their goal is, if enemy are spotted (i.e. `BLUFOR` or `WEST` side), then additional missions may be triggered. Another example of a potentially _cloneable_ mission might be the _resistance|guerillas_ mission. One or more sectors may see this mission during the course of a campaign.
 
@@ -63,6 +63,14 @@ Once the mission is _created_, then you must _register_ that object with the fra
 
 ```sqf
 [_mission] call KPLIB_fnc_missions_register;
+```
+
+## Unregistering a mission
+
+Clones of parent missions should be unregistered from the framework, however, this happens transparently to mission authors. This is signaled during the `TEARDOWN` state (see below) by mission authors by clearing the `STATUS` flags to `ZERO` (0) when tear down is complete. The framework responds by removing the object from the _registry_ and deleting the object.
+
+```sqf
+_mission setVariable ['KPLIB_missions_status', STATUS_SET(_status,STATUS(_zero))];
 ```
 
 ## The mission life cycle
