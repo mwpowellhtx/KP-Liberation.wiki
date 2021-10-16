@@ -35,6 +35,15 @@ There are four main states in which each mission exists, in order, `STANDBY`, `S
 
 ### Standby
 
+By default, missions are at rest in the `STANDBY` state. User missions await manager instruction to _start_ the mission, whereas system missions may monitor for discoverable conditions throughout the rest of the `LIBERATION` framework, i.e. `SECTORS`, etc, for conditions that would inform a _trigger condition_.
+
+When that condition has been met, or manager instruction received, the `KPLIB_preset_missions_status_started` flag should be raised on the `'KPLIB_missions_status'` variable. This signals to the missions state machine that a transition should occur to the `STARTING` state.
+
+```sqf
+private _status = MISSIONS_STATUS(_mission);
+_mission setVariable ['', STATUS_SET(_status,STATUS(_started))];
+```
+
 ### Starting
 
 ### Running
