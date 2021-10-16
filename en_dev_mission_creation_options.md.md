@@ -2,6 +2,8 @@
 
 We will present an example template here and explain the bits that need further explanation. There are a handful of core MISSIONS framework default values that are seeded, regardless of whether they are specified by the contributing author. Authors may override those defaults with mission specific or mission critical values, including notification formats, `'KPLIB_missions_formats'`.
 
+## Default options
+
 The defaults are as follows. Authors do not need to know abotu the preset variables themselves, but to be aware what the variables are that may be overridden.
 
 ```sqf
@@ -38,3 +40,17 @@ KPLIB_preset_missions_variablesToCreate = [
     , ['KPLIB_fnc_missions_onTearDown', {true}]
 ];
 ```
+
+The following variables may all refer to entries in the `stringtable.xml` file, using `FIRE DRILL` as an example.
+
+|Key|Description|
+|-|-|
+|`'KPLIB_missions_name'`|`'STR_KPLIB_FIREDRILL_MISSIONS_NAME'`|
+|`'KPLIB_missions_title'`|`'STR_KPLIB_FIREDRILL_MISSIONS_TITLE'`|
+|`'KPLIB_missions_briefing'`| Refers to the triplet supporting `OVERVIEW`, `SUCCESS`, and `FAILURE` messages in the mission briefing, `['STR_KPLIB_FIREDRILL_MISSIONS_BRIEFING_OVERVIEW_TEXT', 'STR_KPLIB_FIREDRILL_MISSIONS_BRIEFING_SUCCESS_TEXT', 'STR_KPLIB_FIREDRILL_MISSIONS_BRIEFING_FAILURE_TEXT']`|
+|`'KPLIB_missions_cost'`|The mission `COST`, in the form, `[_supplyCost, _ammoCost, _fuelCost, _intelCost]`; may also be empty, `[]`. Must be assessed in proximity to an _FOB building_, therefore, must be initiated by a `MISSION MANAGER` `'start'` request.|
+|`'KPLIB_missions_imagePath'`|Usually referring to a resources path, i.e. `'res\missions\pathto\mission.paa'`.|
+|`'KPLIB_missions_thumbnailPath'`|Ditto, i.e. `'res\missions\pathto\thumbnail.paa'`.|
+|`'KPLIB_fnc_missions_enabled'`|Provides a mission specific functional interface, i.e. to a CBA checkbox setting.|
+|`'KPLIB_fnc_missions_getVariablesForMgr'`|Provides a mission specific functional interface returning the _variables for use with manager briefing_; defaults to `KPLIB_preset_missions_variablesForMgr`. In the form, `[[_variable, _default], ...]`, and bypasses any that are `nil` in the process.|
+|`'KPLIB_fnc_missions_getTelemetryForMgr'`|Provides a mission specific functional interface returning the _telemetry for use with manager briefing_; defaults to `KPLIB_preset_missions_telemetryForMgr`. In the form, `[[_variable, _flags], ...]` and aligns to both whether `_variable` is not `nil` as well as whether the `'KPLIB_missions_status'` flags are set.|
