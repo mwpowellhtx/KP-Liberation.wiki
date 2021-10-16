@@ -1,11 +1,15 @@
 We will review the specifics in another section, but for now, we want to focus on the high points.
 
+## Sidebar
+
+We like providing your _secondary mission functions_ in terms of the `class CfgFunctions {}`, but this is beyond the scope of this page, strictly speaking. [1]
+
 ## Creating a mission
 
 Create a mission using the `KPLIB_fnc_missions_create` function. The function takes one argument, an array of name-value pairs corresponding to the elements you, as the author, want to either override, or specify that are mission specific.
 
 ```sqf
-private _options = [...]; // ellipsis [1] for brevity
+private _options = [...]; // ellipsis [2] for brevity
 private _mission = [_options] call KPLIB_fnc_missions_create;
 ```
 
@@ -37,4 +41,5 @@ There are four main states in which each mission exists, in order, `STANDBY`, `S
 
 ### Teardown
 
-[1] [ellipsis](https://www.dictionary.com/browse/ellipsis), `'...'`
+[1] https://community.bistudio.com/wiki/Arma_3:_Functions_Library#Adding_a_Function
+[2] [ellipsis](https://www.dictionary.com/browse/ellipsis), `'...'`
