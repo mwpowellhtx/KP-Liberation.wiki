@@ -145,6 +145,14 @@ Authors may start from the default variables to preserve, `KPLIB_preset_missions
 
 In the case of `FIRE DRILL`, there is nothing apart from the defaults to preserve, so we allow the framework to nilify. Whereas with `CIVILIAN INFORMANT`, we allow for the `CAPTIVES` watch service to manage the unit, and we also allow normal nilification.
 
+## Notifications
+
+Mission _notification_ comes in two main forms, `HINTS` or `SHOWN`. Hints are typically addressed to a specific `MISSION MANAGER` making a request to _start|abort_ a mission. Occasionally a hint will be addressed to _all listening managers_, but that is less common. Shown notifications are typically addressed to all currently logged in and alive players, and tend to coincide with the major life cycle transitions, states, etc, i.e. _starting_, _success|failure completion_, and so forth.
+
+Out of the box, the framework provides most canned notifications for use throughout the mission life cycle. It is possible, however, for authors to override notification behavior and provide their own mission specific message formats. The `FIRE DRILL` mission leverages the canned messages pretty much throughout; whereas the `CIVILIAN INFORMANT` mission does provide an example how to override the notification behavior with mission specific formatting.
+
+We will elaborate how to go about doing this in another section.
+
 <sup>[1]</sup> https://community.bistudio.com/wiki/Arma_3:_Functions_Library#Adding_a_Function
 <br/><sup>[2]</sup> [ellipsis](https://www.dictionary.com/browse/ellipsis), `'...'`
 <br/><sup>[3]</sup> [_CBA settings_](https://cbateam.github.io/CBA_A3/docs/files/settings/fnc_addSetting-sqf.html)
