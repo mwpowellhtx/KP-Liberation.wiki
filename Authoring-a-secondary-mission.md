@@ -41,10 +41,25 @@ When that condition has been met, or manager instruction received, the `KPLIB_pr
 
 ```sqf
 private _status = MISSIONS_STATUS(_mission);
-_mission setVariable ['', STATUS_SET(_status,STATUS(_started))];
+_mission setVariable ['KPLIB_missions_status', STATUS_SET(_status,STATUS(_started))];
 ```
 
 ### Starting
+
+Upon entering the `STARTING` state, the first thing the state machine does is to _debit_ the `RESOURCES COST` associated with the mission, if any. For some missions this may be zero across the board, whereas other missions may incur some cost. Cost is specified as an option for each mission via the `'KPLIB_missions_cost'` variable, in the form, `[_supply, _ammo, _fuel, _intel]`. Alternatively, empty, or zero, may be specified, `[]`. If debit fails, then the state machine punts back into `STANDBY` state.
+
+```sqf
+private _cost = MISSIONS_COST(_mission);
+```
+
+The default stateful response is to loiter in the `STARTING` state for as long as the author deems necessary. Loitering can occur for many reasons, such as mission setup divided into one or more phase lines, this sort of thing. But this is entirely at the discretion of the mission author.
+
+However, the goal of the author, and of the state machine, is to monitor for the `KPLIB_preset_missions_status_ready` flag having been raised. When that occurs, the state machine transitions to the `RUNNING` state.
+
+```sqf
+private _status = MISSIONS_STATUS(_mission);
+_mission setVariable ['KPLIB_missions_status', STATUS_SET(_status,STATUS(_ready))];
+```
 
 ### Running
 
