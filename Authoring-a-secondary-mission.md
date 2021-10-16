@@ -73,6 +73,8 @@ Clones of parent missions should be unregistered from the framework, however, th
 _mission setVariable ['KPLIB_missions_status', STATUS_SET(_status,STATUS(_zero))];
 ```
 
+Upon being _garbage collected_ (GC), the resources expressed by the `'KPLIB_missions_semaphore'` will also be reclaimed and made available for subsequent _start_ requests.
+
 ## The mission life cycle
 
 There are four main states in which each mission exists, in order, `STANDBY`, `STARTING`, `RUNNING`, `TEARDOWN`.
