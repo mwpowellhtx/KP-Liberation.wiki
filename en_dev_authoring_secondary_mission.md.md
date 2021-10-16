@@ -1,3 +1,5 @@
+# Authoring secondary mission primer
+
 We will review the specifics in another section, but for now, we want to focus on the high points.
 
 ## Sidebar
