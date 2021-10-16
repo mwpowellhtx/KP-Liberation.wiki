@@ -2,7 +2,43 @@ We will review the specifics in another section, but for now, we want to focus o
 
 ## Sidebar
 
-We like providing your _secondary mission functions_ in terms of the `class CfgFunctions {}`, but this is beyond the scope of this page, strictly speaking <sup>[1]</sup>.
+We like providing your _secondary mission functions_ in terms of the `class CfgFunctions {}`, but this is beyond the scope of this page, strictly speaking <sup>[1]</sup>. We generally suggest the following protocols, however.
+
+```hpp
+class yourmission {
+    file = "modules\nnnn_yourmission\fnc";
+
+    class yourmission_presets {};
+
+    class yourmission_settings {};
+
+    // Is your opportunity to connect the dots with presets, CBA settings, etc
+    class yourmission_onPreInit {
+        preInit = 1;
+    };
+
+    // We recommend creating and registering missions during this initialization phase event handler
+    class yourmission_onPostInit {
+        postInit = 1;
+    };
+};
+```
+
+Where `file` is the path to your code behind, and your function file names are aligned by `fn_yourmission_presets.sqf` names, which yields `KPLIB_fnc_yourmission_presets` variables in the [`missionNamespace`](https://community.bistudio.com/wiki/missionNamespace), for instance.
+
+Also specifying any other configuration functions that are useful in supporting your mission, stateful callbacks, etc. Also, we do not provide comments apart from instructional ones here, but best practice suggests you should comment the configuration functions with a brief one liner.
+
+The refactor framework includes several templates for these event handlers, functions, etc, as well as boilerplate comments. We strongly recommend following that blueprint when you decide to throw in as a mission author.
+
+You may also include the `MISSIONS` module `defines.hpp` for some helpful convenience macros, i.e.
+
+```sqf
+#include "..\..\0904_missions\defines.hpp"
+```
+
+|<em><b>NOTE</b></em>|
+|-|
+|<em>We reserve the right to renumber modules at a moments notice in order to better align modules, make room for new modules, and so on. We will make every effort to change all instances of a path when that occurs, but sometimes these things slip through the cracks and show up as a regression.</em>|
 
 ## Creating a mission
 
