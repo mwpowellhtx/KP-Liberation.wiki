@@ -63,7 +63,28 @@ _mission setVariable ['KPLIB_missions_status', STATUS_SET(_status,STATUS(_ready)
 
 ### Running
 
+The RUNNING state is the state during which authors may monitor for objectives having been met one way or another, successsfully or unsuccessfully. The primary goal of the author during this stateful response is to raise one of two status flags with the state machine, either `KPLIB_preset_missions_status_success` or `KPLIB_preset_missions_status_failure`.
+
+Additionally, missions may be configured to respond _optimistically_ or _pessimistically_. That is _to prefer success or failure_, depending on the parameters. This is expressed via the `KPLIB_param_missions_pessimistic` _CBA setting_ [3]. See also `KPLIB_fnc_missions_pessimistic` for more details, which allows authors to provide _mission specific pessimistic parameters_.
+
+For example, the `FIRE DRILL` mission watches for player counts in proximity an FOB buildings to reach zero (0) before declaring success. However, failure means players did not evacuate that proximity in the configured time window.
+
+Another example, `CIVILIAN INFORMANT` hands a created civilian unit object into the CAPTIVES module for watch. The ROE with the unit are the same as for any unit who may be potentially captured. The mission subscribes to the CAPTIVES module events for either `KPLIB_fnc_civinfo_onCaptivesTimerElapsed` or `KPLIB_fnc_civinfo_onUnitInterrogated`, and responds accordingly during each event handler.
+
+As a mission author, it is entirely up to your discretion to decide how best to monitor for success and failure conditions. Once either of those two conditions has been met, then the state machine signals transition to the `TEARDOWN` state.
+
+```sqf
+private _status = MISSIONS_STATUS(_mission);
+// May signal SUCCESS...
+_mission setVariable ['KPLIB_missions_status', STATUS_SET(_status,STATUS(_success))];
+// ...or FAILURE...
+_mission setVariable ['KPLIB_missions_status', STATUS_SET(_status,STATUS(_failure))];
+// ...which the framework sees as COMPLETE; the framework handles this aspect for you, so you focus on SUCCESS|FAILURE only
+_mission setVariable ['KPLIB_missions_status', STATUS_SET(_status,STATUS(_complete))];
+```
+
 ### Teardown
 
 [1] https://community.bistudio.com/wiki/Arma_3:_Functions_Library#Adding_a_Function
 [2] [ellipsis](https://www.dictionary.com/browse/ellipsis), `'...'`
+[3] [_CBA settings_](https://cbateam.github.io/CBA_A3/docs/files/settings/fnc_addSetting-sqf.html)
