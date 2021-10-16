@@ -2,14 +2,14 @@ We will review the specifics in another section, but for now, we want to focus o
 
 ## Sidebar
 
-We like providing your _secondary mission functions_ in terms of the `class CfgFunctions {}`, but this is beyond the scope of this page, strictly speaking. [1]
+We like providing your _secondary mission functions_ in terms of the `class CfgFunctions {}`, but this is beyond the scope of this page, strictly speaking <sup>[1]</sup>.
 
 ## Creating a mission
 
-Create a mission using the `KPLIB_fnc_missions_create` function. The function takes one argument, an array of name-value pairs corresponding to the elements you, as the author, want to either override, or specify that are mission specific.
+Create a mission using the `KPLIB_fnc_missions_create` function. The function takes one argument, an array of name-value pairs corresponding to the elements you, as the author, want to either override, or specify that are mission specific. <sup>[2]</sup>
 
 ```sqf
-private _options = [...]; // ellipsis [2] for brevity
+private _options = [...]; // ellipsis for brevity
 private _mission = [_options] call KPLIB_fnc_missions_create;
 ```
 
@@ -65,7 +65,7 @@ _mission setVariable ['KPLIB_missions_status', STATUS_SET(_status,STATUS(_ready)
 
 The RUNNING state is the state during which authors may monitor for objectives having been met one way or another, successsfully or unsuccessfully. The primary goal of the author during this stateful response is to raise one of two status flags with the state machine, either `KPLIB_preset_missions_status_success` or `KPLIB_preset_missions_status_failure`.
 
-Additionally, missions may be configured to respond _optimistically_ or _pessimistically_. That is _to prefer success or failure_, depending on the parameters. This is expressed via the `KPLIB_param_missions_pessimistic` _CBA setting_ [3]. See also `KPLIB_fnc_missions_pessimistic` for more details, which allows authors to provide _mission specific pessimistic parameters_.
+Additionally, missions may be configured to respond _optimistically_ or _pessimistically_. That is _to prefer success or failure_, depending on the parameters. This is expressed via the `KPLIB_param_missions_pessimistic` _CBA setting_ <sup>[3]</sup>. See also `KPLIB_fnc_missions_pessimistic` for more details, which allows authors to provide _mission specific pessimistic parameters_.
 
 For example, the `FIRE DRILL` mission watches for player counts in proximity an FOB buildings to reach zero (0) before declaring success. However, failure means players did not evacuate that proximity in the configured time window.
 
@@ -85,6 +85,20 @@ _mission setVariable ['KPLIB_missions_status', STATUS_SET(_status,STATUS(_comple
 
 ### Teardown
 
-[1] https://community.bistudio.com/wiki/Arma_3:_Functions_Library#Adding_a_Function
-[2] [ellipsis](https://www.dictionary.com/browse/ellipsis), `'...'`
-[3] [_CBA settings_](https://cbateam.github.io/CBA_A3/docs/files/settings/fnc_addSetting-sqf.html)
+`TEARDOWN` is the state during which mission authors should go about cleaning up any objects, units, assets, or other artifact that may have been associated with the mission.
+
+#### Variable nilification
+
+The framework allows some variables to be preserved between running life cycles. Variables which may not be preserved are considered to be nilified. See notes below; we take precautions not to introduce superfluous variables. We start from the declared variables, and subtract out those variables to preserve, then nilify the rest. In this way, we think the approach is about as optimum as possible for the scenarios at hand.
+
+|<em><b>NOTE</b></em>|
+|-|
+|<em>Word of caution, be extremely careful which variables you deem necessary, critical infrastructure for your authored missions. The reason being, once a variable has been set, it is always set, i.e. consumes server resources. This is true even for nilified variables, to our knowledge, since there is no way, that we know of, to actually delete a variable from an object once it has been set, short of perhaps deleting that object itself, but this is something we cannot do for purposes of the state machine life cycle.</em>|
+
+Authors may start from the default variables to preserve, `KPLIB_preset_missions_variablesToPreserve` and extend from there. This is expressed by the mission object function, `'KPLIB_fnc_missions_getVariablesToPreserve'`, which default is simply to return the preset variable value. For most missions, the default is probably sufficient, but if there are any variables you wish to preserve between life cycles, then as author, you may specify those in addition to the strongly recommended defaults.
+
+In the case of `FIRE DRILL`, there is nothing apart from the defaults to preserve, so we allow the framework to nilify. Whereas with `CIVILIAN INFORMANT`, we allow for the `CAPTIVES` watch service to manage the unit, and we also allow normal nilification.
+
+<sup>[1]</sup> https://community.bistudio.com/wiki/Arma_3:_Functions_Library#Adding_a_Function
+<br/><sup>[2]</sup> [ellipsis](https://www.dictionary.com/browse/ellipsis), `'...'`
+<br/><sup>[3]</sup> [_CBA settings_](https://cbateam.github.io/CBA_A3/docs/files/settings/fnc_addSetting-sqf.html)
