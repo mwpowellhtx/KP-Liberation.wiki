@@ -76,3 +76,12 @@ There are also several overrides which are invoked at regular intervals between 
 |`'KPLIB_fnc_missions_onRefreshTimers'`|Refreshes any timer elements influenced by various aspects, units, assets, or other conditions, pertaining to the mission itself.|
 |`'KPLIB_fnc_missions_onRefreshFunctionalVariables'`|Refreshes miscellaneous variables, especially those whose point of origin may be more mission specific or functional in nature.|
 |`'KPLIB_fnc_missions_onRefreshMarkers'`|Refreshes the marker or markers associated with the mission.|
+
+Last but not least we have the functions in at least direct indirect support of state machine operations.
+
+|Key|Description|
+|-|-|
+|`'KPLIB_fnc_missions_onStandby'`|Callback responding during the `STANDBY` state. If applicable, authors should signal `KPLIB_preset_missions_status_start` when conditions are met.|
+|`'KPLIB_fnc_missions_onStarting'`|Callback responding during the `STARTING` state. When applicable, authors should signal `KPLIB_preset_missions_status_ready` when conditions are met.|
+|`'KPLIB_fnc_missions_onRunning'`|Callback responding during the `RUNNING` state. When conditions are met, authors should signal `KPLIB_preset_missions_status_success` or `KPLIB_preset_missions_status_failure` or both as appropriate.|
+|`'KPLIB_fnc_missions_onTearDown'`|Callback responding during the `TEARDOWN` state. When conditions are met, authors should signal either `KPLIB_preset_missions_status_standby`, or clear `STATUS` to `KPLIB_preset_missions_status_zero` in order for _garbage collection_ (GC) to occur. |
