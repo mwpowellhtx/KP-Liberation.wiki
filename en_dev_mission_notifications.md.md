@@ -39,7 +39,7 @@ private _message = format ["This is the title %1 and the reason %2, supply %3, a
 
 ## Overriding the default notification behavior
 
-Mission authors may override certain REASON codes related to their missions. This is done by specifying the `'KPLIB_fnc_mission_onNotify'` functional variable on _mission creation_. The function will receive the same `[_mission, _reason]` arguments, which your function may respond to in kind. The only caveat is that the function should return `BOOL`, `true` when notification has been handlede, `false` when the default behavior is acceptable.
+Mission authors may override certain `REASON` codes related to their missions. This is done by specifying the `'KPLIB_fnc_mission_onNotify'` functional variable on _mission creation_. The function will receive the same `[_mission, _reason]` arguments, which your function may respond to in kind. The only caveat is that the function should return `BOOL`, `true` when notification has been handlede, `false` when the default behavior is acceptable.
 
 One example of this is the `CIVILIAN INFORMANT` mission whereby we respond to the `'ready'` _reason_ with a customized notification aligned with that mission. In that case, we wanted to report the `UNIT` [`name`](https://community.bistudio.com/wiki/name) as well as the `SECTOR` original marker text (i.e. `KPLIB_fnc_sectors_getOriginalMarkerText`).
 
