@@ -2,4 +2,4 @@
 
 * We like the idea of potentially lifting MISSION shape from a config based specification; not dissimilar to how CBA does it for state machines themselves, but rather we offer a shape that is uniquely our own for purposes of the MISSION framework.
 
-* We might like to provide other secondary missions in the near future; for instance, `SEARCH & RESCUE` comes to mind, perhaps also `HIGH VALUE TARGET`, both of which have interesting considerations that could be applicable to similar future secondary missions. But as mentioned elsewhere, our primary goal was to mature the scaffold to a point where we could reach out for community contributions first and foremost.
+* We might like to provide other secondary missions in the near future; for instance, `SEARCH & RESCUE` comes to mind, perhaps also `HIGH VALUE TARGET`, or perhaps `RENDER AID`, all of which have interesting considerations that could be applicable to similar future secondary missions. But as mentioned elsewhere, our primary goal was to mature the scaffold to a point where we could reach out for community contributions first and foremost.
