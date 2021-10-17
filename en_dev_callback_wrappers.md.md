@@ -24,3 +24,15 @@ We think maybe it would also be helpful to view how the state machine events ali
 |`KPLIB_missionSM_state_tearDown::onStateLeaving`|`KPLIB_fnc_missionSM_onNoOp`|||
 
 Then we can also illustrate the transitions themselves.
+|cbaSM|moduleSM|transition|
+|-|-|-|
+|`KPLIB_missionSM_state_standby`|`KPLIB_fnc_missionSM_onTransit`|`['standby', 'starting']`|
+|`KPLIB_missionSM_state_starting`|`KPLIB_fnc_missionSM_onTransit`|`['starting', 'standby']`|
+|`KPLIB_missionSM_state_starting`|`KPLIB_fnc_missionSM_onTransit`|`['starting', 'aborting']`|
+|`KPLIB_missionSM_state_starting`|`KPLIB_fnc_missionSM_onTransit`|`['starting', 'running']`|
+|`KPLIB_missionSM_state_running`|`KPLIB_fnc_missionSM_onTransit`|`['running', 'aborting']`|
+|`KPLIB_missionSM_state_running`|`KPLIB_fnc_missionSM_onTransit`|`['running', 'complete']`|
+|`KPLIB_missionSM_state_tearDown`|`KPLIB_fnc_missionSM_onTransit`|`['tearDown', 'GC']`|
+|`KPLIB_missionSM_state_tearDown`|`KPLIB_fnc_missionSM_onTransit`|`['tearDown', 'standby']`|
+|`KPLIB_missionSM_state_tearDown`|`KPLIB_fnc_missionSM_onTransit`|`['tearDown', 'starting']`|
+|`KPLIB_missionSM_state_tearDown`|`KPLIB_fnc_missionSM_onTransit`|`['tearDown', 'running']`|
