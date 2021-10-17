@@ -5,3 +5,22 @@ The philosophy we took approaching event handlers and callbacks was primarily to
 We also knew that each of the mission objects need to be able to stand in their own right before the consistency of the state machine callbacks, yet offer quite definitely unique user experience to the mission author, players, etc. So in this way, we allow for authors to connect their own callbacks behind the immediate facade, `'KPLIB_fnc_missions_onStandby'`, `'KPLIB_fnc_missions_onStarting'`, `'KPLIB_fnc_missions_onRunning'`, `'KPLIB_fnc_missions_onTearDown'`, and so forth.
 
 As a framework, we do much of the heavy lifting internally, scaffold, assisting in traffick direction, response, etc, so that mission authors can, for the most part, focus on simply fulfilling the actual mission objectives, without having to concern themselves with the inward facing interface, invocations, responses, etc.
+
+We think maybe it would also be helpful to view how the state machine events align with the framework callbacks. Mapped in terms of the `KPLIB_missionSM` config class.
+
+|cbaSM|moduleSM|module|mission|
+|-|-|-|-|
+|`KPLIB_missionSM_state_standby::onStateEntered`|`KPLIB_fnc_missionSM_onNoOp`|||
+|`KPLIB_missionSM_state_standby::onState`|`KPLIB_fnc_missionSM_onStandby`|`KPLIB_fnc_mission_tryStandby`|`_mission::KPLIB_fnc_mission_onStandby`|
+|`KPLIB_missionSM_state_standby::onStateLeaving`|`KPLIB_fnc_missionSM_onNoOp`|||
+|`KPLIB_missionSM_state_starting::onStateEntered`|`KPLIB_fnc_missionSM_onStartingEntered`|`KPLIB_fnc_mission_tryPayResources`|`_mission::KPLIB_fnc_mission_onResourcesPaid`|
+|`KPLIB_missionSM_state_starting::onState`|`KPLIB_fnc_missionSM_onStarting`|`KPLIB_fnc_mission_tryStarting`|`_mission::KPLIB_fnc_mission_onStarting`|
+|`KPLIB_missionSM_state_starting::onStateLeaving`|`KPLIB_fnc_missionSM_onNoOp`|||
+|`KPLIB_missionSM_state_running::onStateEntered`|`KPLIB_fnc_missionSM_onNoOp`|||
+|`KPLIB_missionSM_state_running::onState`|`KPLIB_fnc_missionSM_onStarting`|`KPLIB_fnc_mission_tryRun`|`_mission::KPLIB_fnc_mission_onRunning`|
+|`KPLIB_missionSM_state_running::onStateLeaving`|`KPLIB_fnc_missionSM_onNoOp`|||
+|`KPLIB_missionSM_state_tearDown::onStateEntered`|`KPLIB_fnc_missionSM_onTearDownEntered`|`KPLIB_fnc_mission_tryRebate`|`_mission::KPLIB_fnc_mission_onRebated`|
+|`KPLIB_missionSM_state_tearDown::onState`|`KPLIB_fnc_missionSM_onTearDown`|`KPLIB_fnc_mission_tryTearDown`|`_mission::KPLIB_fnc_mission_onTearDown`|
+|`KPLIB_missionSM_state_tearDown::onStateLeaving`|`KPLIB_fnc_missionSM_onNoOp`|||
+
+Then we can also illustrate the transitions themselves.
