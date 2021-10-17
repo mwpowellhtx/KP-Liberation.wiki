@@ -6,7 +6,9 @@ There are two kinds of notifications, `HINTS` and `SHOWN`.
 
 `SHOWN` are intended to convey a more broadly addressed notification, and are typically addressed to all currently logged in and [`alive`](https://community.bistudio.com/wiki/alive) players. These notifications are typically associated with _mission life cycle_ state transitions, `STARTING`, `COMPLETED` in which ever result, either `SUCCESS` or `FAILURE`, and so on.
 
-Out of the box, the following _reasons_ and string table keys are provided, which we think cover perhaps 80-90% of the most common notification use cases.
+## Notification hash map
+
+Out of the box, the following _reasons_ and string table keys are provided, which we think cover perhaps 80-90% of the most common notification use cases. These are expressed by the [`HASHMAP`](https://community.bistudio.com/wiki/HashMap) by the `'KPLIB_missions_formats'` variable. If your mission
 
 |Reason|Key|Description|
 |-|-|-|
@@ -19,3 +21,18 @@ Out of the box, the following _reasons_ and string table keys are provided, whic
 |`'aborting'`|'`STR_KPLIB_MISSIONS_ABORTING_HINT_FORMAT`'|Reports that the mission is successfully aborting.|
 |`'space'`|'`STR_KPLIB_MISSIONS_SPACE_HINT_FORMAT`'|Indicates that there was insufficient `STORAGE SPACE` to receive the _amortized aborting credit_.|
 |`'rebated'`|'`STR_KPLIB_MISSIONS_REBATED_HINT_FORMAT`'|The mission `REBATE` was successfully _credited_ to the _FOB zone_ in proximity of the requesting manager.|
+
+## Notifications by convention
+
+Notification formats receive both `TITLE` and `REASON` in their [`format`](https://community.bistudio.com/wiki/format) strings, i.e. literally:
+
+```sqf
+// Of course this would not be a well written message, it is for academic illustration use only
+private _message = format ["This is the title %1 and the reason %2", _title, _reason];
+```
+
+Formats associated with `debit` or `credit` reasons also include the associated `SUPPLY`, `AMMO`, `FUEL`, and `INTEL`. In the case of the _credit_, for `REBATE` purposes, that may be the _amortized cost_ being rebated.
+
+```sqf
+private _message = format ["This is the title %1 and the reason %2, supply %3, ammo %4, fuel %5, intel %6", _title, _reason, _supply, _ammo, _fuel, _intel];
+```
