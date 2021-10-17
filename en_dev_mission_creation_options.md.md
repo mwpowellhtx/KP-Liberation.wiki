@@ -1,6 +1,6 @@
 # Mission creation options explained
 
-We will present an example template here and explain the bits that need further explanation. There are a handful of core MISSIONS framework default values that are seeded, regardless of whether they are specified by the contributing author. Authors may override those defaults with mission specific or mission critical values, including notification formats, `'KPLIB_missions_formats'`.
+We will present an example template here and explain the bits that need further explanation. There are a handful of core MISSIONS framework default values that are seeded, regardless of whether they are specified by the contributing author. Authors may override those defaults with mission specific or mission critical values, including notification formats, `'KPLIB_missions_notification_formats'`.
 
 ## Default options
 
@@ -18,7 +18,7 @@ KPLIB_preset_missions_variablesToCreate = [
     , ['KPLIB_missions_imagePath', '']
     , ['KPLIB_missions_thumbnailPath', '']
     , ['KPLIB_missions_requests', []]
-    , ['KPLIB_missions_formats', createHashMapFromArray [
+    , ['KPLIB_missions_notification_formats', createHashMapFromArray [
             ['fob', "STR_KPLIB_MISSIONS_FOB_HINT_FORMAT']
             , ['resource', 'STR_KPLIB_MISSIONS_RESOURCE_HINT_FORMAT']
             , ['debited', 'STR_KPLIB_MISSIONS_DEBITED_HINT_FORMAT']
@@ -88,7 +88,7 @@ Last but not least we have the functions in at least direct indirect support of 
 
 ## Notification options explained
 
-The `'KPLIB_missions_formats'` [`HASHMAP`](https://community.bistudio.com/wiki/Category:Command_Group:_HashMap) is somewhat unique in that most of the formats are canned and are probably sufficient for most requirements. However, authors may override any number of them in a mission specific manner. The framework will merge in those changes, overriding the defaults, as appropriate to do so.
+The `'KPLIB_missions_notification_formats'` [`HASHMAP`](https://community.bistudio.com/wiki/Category:Command_Group:_HashMap) is somewhat unique in that most of the formats are canned and are probably sufficient for most requirements. However, authors may override any number of them in a mission specific manner. The framework will merge in those changes, overriding the defaults, as appropriate to do so.
 
 Using the `CIVILIAN INFORMANT` mission as an example, we override the following notification formats.
 
@@ -96,7 +96,7 @@ Using the `CIVILIAN INFORMANT` mission as an example, we override the following 
 // ...
 [
     ...
-    , ['KPLIB_missions_formats', createHashMapFromArray [
+    , ['KPLIB_missions_notification_formats', createHashMapFromArray [
         ['ready', 'STR_KPLIB_CIVINFO_MISSIONS_READY_SHOW_FORMAT']
         , ['success', '']
     ]
