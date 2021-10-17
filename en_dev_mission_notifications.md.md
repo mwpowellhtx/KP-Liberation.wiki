@@ -8,7 +8,7 @@ There are two kinds of notifications, `HINTS` and `SHOWN`.
 
 ## Notification hash map
 
-Out of the box, the following _reasons_ and string table keys are provided, which we think cover perhaps 80-90% of the most common notification use cases. These are expressed by the [`HASHMAP`](https://community.bistudio.com/wiki/HashMap) by the `'KPLIB_missions_formats'` variable. If your mission
+Out of the box, the following _reasons_ and string table keys are provided, which we think cover perhaps 80-90% of the most common notification use cases. These are expressed by the [`HASHMAP`](https://community.bistudio.com/wiki/HashMap) by the `'KPLIB_missions_notification_formats'` variable. If your mission
 
 |Reason|Key|Description|
 |-|-|-|
