@@ -104,3 +104,5 @@ Using the `CIVILIAN INFORMANT` mission as an example, we override the following 
 ```
 
 In this case, there is a mission specific `'STR_KPLIB_CIVINFO_MISSIONS_READY_SHOW_FORMAT'` format for our use. Additionally, we clear the requirement for a 'success' notification, given the fact that we defer that aspect to the `CAPTIVES` module to do the notification for us.
+
+We will elaborate on more of the functional aspects of the _notifications_ approach in a later section.
