@@ -85,3 +85,22 @@ Last but not least we have the functions in at least direct indirect support of 
 |`'KPLIB_fnc_missions_onStarting'`|Callback responding during the `STARTING` state. When applicable, authors should signal `KPLIB_preset_missions_status_ready` when conditions are met.|
 |`'KPLIB_fnc_missions_onRunning'`|Callback responding during the `RUNNING` state. When conditions are met, authors should signal `KPLIB_preset_missions_status_success` or `KPLIB_preset_missions_status_failure` or both as appropriate.|
 |`'KPLIB_fnc_missions_onTearDown'`|Callback responding during the `TEARDOWN` state. When conditions are met, authors should signal either `KPLIB_preset_missions_status_standby`, or clear `STATUS` to `KPLIB_preset_missions_status_zero` in order for _garbage collection_ (GC) to occur. |
+
+## Notification options explained
+
+The `'KPLIB_missions_formats'` [`HASHMAP`](https://community.bistudio.com/wiki/Category:Command_Group:_HashMap) is somewhat unique in that most of the formats are canned and are probably sufficient for most requirements. However, authors may override any number of them in a mission specific manner. The framework will merge in those changes, overriding the defaults, as appropriate to do so.
+
+Using the `CIVILIAN INFORMANT` mission as an example, we override the following notification formats.
+
+```sqf
+// ...
+[
+    ...
+    , ['KPLIB_missions_formats', createHashMapFromArray [
+        ['ready', 'STR_KPLIB_CIVINFO_MISSIONS_READY_SHOW_FORMAT']
+        , ['success', '']
+    ]
+];
+```
+
+In this case, there is a mission specific `'STR_KPLIB_CIVINFO_MISSIONS_READY_SHOW_FORMAT'` format for our use. Additionally, we clear the requirement for a 'success' notification, given the fact that we defer that aspect to the `CAPTIVES` module to do the notification for us.
