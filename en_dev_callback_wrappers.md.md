@@ -11,16 +11,16 @@ We think maybe it would also be helpful to view how the state machine events ali
 |cbaSM|moduleSM|module|mission|
 |-|-|-|-|
 |`KPLIB_missionSM_state_standby::onStateEntered`|`KPLIB_fnc_missionSM_onNoOp`|||
-|`KPLIB_missionSM_state_standby::onState`|`KPLIB_fnc_missionSM_onStandby`|`KPLIB_fnc_mission_tryStandby`|`_mission::KPLIB_fnc_mission_onStandby`|
+|`KPLIB_missionSM_state_standby::onState`|`KPLIB_fnc_missionSM_onStandby`|`KPLIB_fnc_mission_tryStandby`|`KPLIB_fnc_mission_onStandby`|
 |`KPLIB_missionSM_state_standby::onStateLeaving`|`KPLIB_fnc_missionSM_onNoOp`|||
-|`KPLIB_missionSM_state_starting::onStateEntered`|`KPLIB_fnc_missionSM_onStartingEntered`|`KPLIB_fnc_mission_tryPayResources`|`_mission::KPLIB_fnc_mission_onResourcesPaid`|
-|`KPLIB_missionSM_state_starting::onState`|`KPLIB_fnc_missionSM_onStarting`|`KPLIB_fnc_mission_tryStarting`|`_mission::KPLIB_fnc_mission_onStarting`|
+|`KPLIB_missionSM_state_starting::onStateEntered`|`KPLIB_fnc_missionSM_onStartingEntered`|`KPLIB_fnc_mission_tryPayResources`|`KPLIB_fnc_mission_onResourcesPaid`|
+|`KPLIB_missionSM_state_starting::onState`|`KPLIB_fnc_missionSM_onStarting`|`KPLIB_fnc_mission_tryStarting`|`KPLIB_fnc_mission_onStarting`|
 |`KPLIB_missionSM_state_starting::onStateLeaving`|`KPLIB_fnc_missionSM_onNoOp`|||
 |`KPLIB_missionSM_state_running::onStateEntered`|`KPLIB_fnc_missionSM_onNoOp`|||
-|`KPLIB_missionSM_state_running::onState`|`KPLIB_fnc_missionSM_onStarting`|`KPLIB_fnc_mission_tryRun`|`_mission::KPLIB_fnc_mission_onRunning`|
+|`KPLIB_missionSM_state_running::onState`|`KPLIB_fnc_missionSM_onStarting`|`KPLIB_fnc_mission_tryRun`|`KPLIB_fnc_mission_onRunning`|
 |`KPLIB_missionSM_state_running::onStateLeaving`|`KPLIB_fnc_missionSM_onNoOp`|||
-|`KPLIB_missionSM_state_tearDown::onStateEntered`|`KPLIB_fnc_missionSM_onTearDownEntered`|`KPLIB_fnc_mission_tryRebate`|`_mission::KPLIB_fnc_mission_onRebated`|
-|`KPLIB_missionSM_state_tearDown::onState`|`KPLIB_fnc_missionSM_onTearDown`|`KPLIB_fnc_mission_tryTearDown`|`_mission::KPLIB_fnc_mission_onTearDown`|
+|`KPLIB_missionSM_state_tearDown::onStateEntered`|`KPLIB_fnc_missionSM_onTearDownEntered`|`KPLIB_fnc_mission_tryRebate`|`KPLIB_fnc_mission_onRebated`|
+|`KPLIB_missionSM_state_tearDown::onState`|`KPLIB_fnc_missionSM_onTearDown`|`KPLIB_fnc_mission_tryTearDown`|`KPLIB_fnc_mission_onTearDown`|
 |`KPLIB_missionSM_state_tearDown::onStateLeaving`|`KPLIB_fnc_missionSM_onNoOp`|||
 
 Then we can also illustrate the transitions themselves.
