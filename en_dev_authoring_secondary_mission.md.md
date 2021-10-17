@@ -42,6 +42,14 @@ You may also include the `MISSIONS` module `defines.hpp` for some helpful conven
 |-|
 |<em>We reserve the right to renumber modules at a moments notice in order to better align modules, make room for new modules, and so on. We will make every effort to change all instances of a path when that occurs, but sometimes these things slip through the cracks and show up as a regression.</em>|
 
+## Artwork
+
+We recommend providing at least two PAA images. Start from your PNG format or proprietary source to begin with. We like to run with [_paint.net_](https://getpaint.net/download.html), but you are free to run with whatever you are comfortable with, perhaps [_Gimp_](https://gimp.org/downloads), for instance, is another popular one.
+
+The briefing image should be dimensions 1024x512 for best results; yes, that is 1024 wide by 512 tall. We find that scales the best in the dialog real estate without sacrificing too much in the way of detail. This is the image that will display while the mission remains in `STANDBY`, as well as for missions that do not require usage of the map control.
+
+Authors should also provide a thumbnail icon, perhaps a 32x32 or even 16x16, for use with the missions [`LISTNBOX`](https://community.bistudio.com/wiki/CT_LISTNBOX) control.
+
 ## Creating a mission
 
 Create a mission using the `KPLIB_fnc_missions_create` function. The function takes one argument, an array of name-value pairs corresponding to the elements you, as the author, want to either override, or specify that are mission specific. <sup>[2]</sup>
