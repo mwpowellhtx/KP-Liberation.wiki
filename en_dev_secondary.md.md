@@ -7,4 +7,4 @@ Here we will offer a high level overview, 10,000 meter view, if you will, concer
 1. [Mission creation options explained](en_dev_mission_creation_options.md)
 1. [Event handling and callback wrapper philosphy](en_dev_callback_wrappers.md)
 1. [Overriding notification behaviors and formats](en_dev_mission_notifications.md)
-1. [Potential future direction](en_dev_mission_roadmap.md)
+1. [Potential future directions](en_dev_mission_roadmap.md)
