@@ -117,7 +117,7 @@ private _status = MISSIONS_STATUS(_mission);
 _mission setVariable ['KPLIB_missions_status', STATUS_SET(_status,STATUS(_ready))];
 ```
 
-Consider, for example, the `SEARCH &amp; RESCUE` mission. This is a prime example of a mission that involves several phase lines which may be initialized during more than one pass through the `STARTING` phase line. The recipe calls for an aircraft wreck, a couple of BLUFOR aligned pilots in a CAPTIVES surrendered state, a couple of elite guardsman, one or a few slightly larger common patrol units, perhaps a transport vehicle, and sometimes one or more accompanying escort vehicles. It is perfectly fine to separate these into stages that may be initialized one per iteration of the `STARTING` phase line. In fact, we highly recommend that authors decompose these opportunities so as not to overburden the state machine, and so that other missions can see time in the game engine as well.
+Consider, for example, the `SEARCH & RESCUE` mission. This is a prime example of a mission that involves several phase lines which may be initialized during more than one pass through the `STARTING` phase line. The recipe calls for an aircraft wreck, a couple of BLUFOR aligned pilots in a CAPTIVES surrendered state, a couple of elite guardsman, one or a few slightly larger common patrol units, perhaps a transport vehicle, and sometimes one or more accompanying escort vehicles. It is perfectly fine to separate these into stages that may be initialized one per iteration of the `STARTING` phase line. In fact, we highly recommend that authors decompose these opportunities so as not to overburden the state machine, and so that other missions can see time in the game engine as well.
 
 ### Running
 
